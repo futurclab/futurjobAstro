@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JobCard from '../components/JobCard.astro';
+import { empleos } from '../data/empleos.js';
+---
+<Layout title="Mi perfil | Futurjob">
+  <main class="inicio">
+    <section class="panel">
+      <h2>Empleos según tu perfil</h2>
+      {empleos.slice(0, 3).map((e) => <JobCard empleo={e} />)}
+      <a class="todo" href="/empleos">Mostrar todo →</a>
+    </section>
+    <aside>
+      <p>Alumno</p>
+      <div class="avatar">AG</div>
+      <h1>Alba Girón</h1>
+      <p>Estudiante de Derecho<br />Sevilla, Andalucía</p>
+      <p class="estado">🟢 Disponible para prácticas</p>
+      <button class="contactar">Contactar</button>
+      <button>Subir CV</button>
+    </aside>
+  </main>
+</Layout>
+<style>
+  .inicio { grid-template-columns:2.2fr 1fr; }
+  h2 { font-size:1rem; margin-bottom:1rem; }
+  .todo { display:block; text-align:center; color:var(--violeta); font-size:.8rem; margin-top:1rem; }
+  aside { background:var(--azul); color:#fff; border-radius:14px; padding:1.2rem; display:flex; flex-direction:column; gap:.7rem; font-size:.75rem; }
+  .avatar { width:70px; height:70px; display:grid; place-items:center; background:#fff; color:var(--azul); border-radius:16px; rotate:-8deg; font-size:1.6rem; font-weight:700; }
+  .estado { align-self:start; background:#ffffff33; border-radius:99px; padding:.35rem .8rem; }
+  button { font:600 .75rem Montserrat,sans-serif; padding:.6rem; border-radius:8px; border:1px solid #fff; background:transparent; color:#fff; cursor:pointer; }
+  .contactar { background:#fff; color:var(--azul); }
+</style>

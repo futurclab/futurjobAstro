@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+const iconos = [
+  ['Empleos', '/empleos', 'M3 7h13v4M3 7v12h8M7 7V4h5v3'],
+  ['Solicitudes', '#', 'M5 3h12v7M5 3v18h6M8 8h6M8 12h4'],
+  ['Personas', '#', 'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21c0-5 4-7 9-7'],
+];
+---
+<header>
+  <a href="/" ><Logo lema /></a>
+  <input type="search" aria-label="Buscar" placeholder="🔍" />
+  <nav>
+    {iconos.map(([nombre, href, d]) => (
+      <a href={href} aria-label={nombre} title={nombre}>
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d={d} /><circle cx="16" cy="16" r="4" /><path d="m19 19 3 3" />
+        </svg>
+      </a>
+    ))}
+  </nav>
+  <a href="/" class="btn">Mi perfil</a>
+</header>
+<style>
+  header { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:1rem 4%; background:#fff; }
+  input { width:min(240px,100%); padding:.45rem 1rem; border:1px solid #C9CEE0; border-radius:99px; background:transparent; }
+  nav { display:flex; gap:3rem; color:var(--azul); }
+</style>

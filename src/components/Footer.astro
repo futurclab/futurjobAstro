@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+const columnas = {
+  'Futurjob': ['Sobre nosotros', 'Contáctanos'],
+  'Encuentra prácticas': ['Prácticas', 'Crear perfil'],
+  'Empresas': ['Publicar prácticas'],
+  'Legal': ['Política de privacidad', 'Política de cookies', 'Términos de uso'],
+};
+---
+<footer>
+  <div>
+    <Logo oscuro />
+    <p class="redes"><a href="#">Instagram</a><a href="#">Facebook</a></p>
+    <p>© 2026 Futurjob.com - Todos los derechos reservados</p>
+  </div>
+  {Object.entries(columnas).map(([titulo, enlaces]) => (
+    <div><h3>{titulo}</h3>{enlaces.map((e) => <a href="#">{e}</a>)}</div>
+  ))}
+</footer>
+<style>
+  footer { background:var(--azul); color:#fff; display:flex; flex-wrap:wrap; gap:2.5rem; padding:2rem 4%; border-radius:0 0 14px 14px; font-size:.75rem; }
+  footer > div:first-child { margin-right:auto; }
+  .redes { display:flex; gap:1rem; margin:1.5rem 0 1rem; }
+  h3 { font-size:.85rem; margin-bottom:.6rem; } div > a { display:block; margin-bottom:.25rem; }
+</style>

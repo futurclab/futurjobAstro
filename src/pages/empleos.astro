@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JobCard from '../components/JobCard.astro';
+import { empleos } from '../data/empleos.js';
+---
+<Layout title="Empleos | Futurjob">
+  <main class="empleos">
+    <section class="panel">
+      <h2>Empleos según tu perfil</h2>
+      {empleos.map((e) => <JobCard empleo={e} activo={e.id === 0} />)}
+    </section>
+    <div class="detalles">
+      {empleos.map((e) => (
+        <article class="panel" data-detalle={e.id} hidden={e.id !== 0}>
+          <h1>{e.puesto}</h1>
+          <p class="empresa">{e.empresa}</p>
+          <p class="meta">Sevilla, Andalucía, España · Compartido hace 1 semana · Más de 100 personas han hecho clic en «Solicitar»</p>
+          <button class="btn">Solicitar</button> <button class="btn sec">Guardar</button>
+          <dl>
+            <div><dt>Modalidad</dt><dd>{e.modalidad}</dd></div>
+            <div><dt>Inicio</dt><dd>{e.inicio}</dd></div>
+            <div><dt>Duración</dt><dd>{e.duracion}</dd></div>
+          </dl>
+          <h2>Sobre el puesto</h2><p>{e.descripcion}</p>
+          <h2>Requisitos</h2><p>{e.requisitos}</p>
+        </article>
+      ))}
+    </div>
+  </main>
+</Layout>
+<script>
+  function mostrar() {
+    const id = location.hash.replace('#oferta-', '') || '0';
+    document.querySelectorAll<HTMLElement>('[data-detalle]').forEach((el) => (el.hidden = el.dataset.detalle !== id));
+    document.querySelectorAll<HTMLElement>('[data-id]').forEach((el) => el.classList.toggle('activo', el.dataset.id === id));
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+</script>
+<style>
+  .empleos { grid-template-columns:1fr 1.1fr; }
+  h2 { font-size:1rem; margin-bottom:1rem; }
+  h1 { font-size:1.5rem; }
+  .empresa { color:var(--azul); font-weight:600; font-size:.8rem; }
+  .meta { color:var(--gris); font-size:.72rem; margin:1rem 0; }
+  dl { display:flex; flex-wrap:wrap; gap:2.5rem; background:var(--lila); border-radius:10px; padding:1rem; margin:1.5rem 0; font-size:.75rem; }
+  dt { color:var(--gris); } dd { font-weight:600; color:var(--azul); }
+  article h2 { color:var(--azul); font-size:.8rem; border-bottom:1px solid #DDE2FD; margin:1rem 0 .5rem; padding-bottom:.3rem; }
+  article h2 + p { font-size:.8rem; }
+</style>

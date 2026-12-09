@@ -1,0 +1,21 @@
+---
+const { empleo, activo = false } = Astro.props;
+---
+<a class:list={['oferta', { activo }]} href={`/empleos#oferta-${empleo.id}`} data-id={empleo.id}>
+  {empleo.logo
+    ? <img src={empleo.logo} alt="" />
+    : <span class="logo" style={`background:${empleo.color}`}>{empleo.sigla}</span>}
+  <div>
+    <h3>{empleo.titulo}</h3>
+    <p>{empleo.empresa}</p>
+    {empleo.etiquetas.map((t) => <small>{t}</small>)}
+  </div>
+</a>
+<style>
+  .oferta { display:flex; gap:1.2rem; align-items:center; padding:.7rem; border:1px solid transparent; border-radius:10px; }
+  .oferta.activo { border-color:var(--violeta); background:#EBEEFE; }
+  img, .logo { width:44px; height:44px; flex:none; object-fit:contain; }
+  .logo { display:grid; place-items:center; color:#fff; font-weight:700; font-size:1.4rem; }
+  h3 { font-size:.82rem; } p { font-size:.72rem; color:var(--gris); margin:.15rem 0 .3rem; }
+  small { font-size:.62rem; background:#DDE2FD; color:var(--azul); padding:.15rem .5rem; border-radius:5px; margin-right:.3rem; }
+</style>

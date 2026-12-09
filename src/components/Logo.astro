@@ -1,0 +1,22 @@
+---
+const { oscuro = false, lema = false } = Astro.props;
+---
+<span class:list={['logotipo', { oscuro }]}>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="caja" width="120" height="120" rx="28" />
+    <path d="M32 37a10 10 0 0 1 10-10h38a10 10 0 0 1 0 20H52v36a10 10 0 0 1-20 0z" fill="#fff" />
+    <rect x="32" y="59" width="37" height="18" rx="9" fill="#C5F25E" />
+  </svg>
+  <span>
+    <span class="nombre">Futur<span>job</span></span>
+    {lema && <span class="lema">Prácticas con claridad</span>}
+  </span>
+</span>
+<style>
+  .logotipo { display:inline-flex; align-items:center; gap:.6rem; color:#131B3E; }
+  svg { width:2.6rem; height:2.6rem; flex:none; } .caja { fill:#2F4DF4; }
+  .nombre { display:block; font-weight:800; font-size:1.5rem; line-height:1.1; }
+  .nombre span { color:#2F4DF4; }
+  .lema { color:#626A88; display:block; font-weight:500; font-size:.7rem; }
+  .oscuro { color:#fff; } .oscuro .caja { fill:#2F4DF4; } .oscuro .nombre span { color:#C5F25E; }
+</style>
