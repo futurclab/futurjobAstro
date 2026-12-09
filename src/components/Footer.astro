@@ -1,11 +1,13 @@
+
 ---
 import datos from "../data/footer.json";
 ---
+
 <footer>
   <div class="contenido">
     <div class="marca">
-      <a class="logo">
-        <img src="/public/futurjob_letras.png" alt="FuturJob" />
+      <a class="logo" href="/">
+        <img src="/futurjob_letras.png" alt="FuturJob" />
       </a>
 
       <div class="redes">
@@ -16,6 +18,7 @@ import datos from "../data/footer.json";
             <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
           </svg>
         </a>
+
         <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.3 8H14z"></path>
@@ -36,6 +39,12 @@ import datos from "../data/footer.json";
         </div>
       ))}
     </div>
+
+    <nav class="legales" aria-label="Enlaces legales">
+      <a href="/aviso-legal">Aviso legal</a>
+      <a href="/privacidad">Privacidad</a>
+      <a href="/cookies">Cookies</a>
+    </nav>
   </div>
 </footer>
 
@@ -52,6 +61,7 @@ import datos from "../data/footer.json";
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    flex-wrap: wrap;
   }
 
   .marca {
@@ -69,8 +79,6 @@ import datos from "../data/footer.json";
     height: 32px;
     width: auto;
     display: block;
-    /* Descomenta la siguiente línea si el logo es oscuro y quieres volverlo blanco */
-    /* filter: brightness(0) invert(1); */
   }
 
   .redes {
@@ -111,14 +119,23 @@ import datos from "../data/footer.json";
     font-weight: 700;
   }
 
-  .columna a {
+  .columna a,
+  .legales a {
     font-size: 0.65rem;
     color: #c9d6ff;
+    text-decoration: none;
   }
 
-  .columna a:hover {
+  .columna a:hover,
+  .legales a:hover {
     color: #ffffff;
     text-decoration: underline;
+  }
+
+  .legales {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
   }
 
   @media (max-width: 768px) {
@@ -132,7 +149,8 @@ import datos from "../data/footer.json";
       gap: 1.5rem;
     }
 
-    .columna a {
+    .columna a,
+    .legales a {
       font-size: 0.78rem;
     }
 

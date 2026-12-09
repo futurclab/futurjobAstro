@@ -1,3 +1,4 @@
+
 ---
 import menu from "../data/menu.json";
 ---
@@ -35,6 +36,7 @@ import menu from "../data/menu.json";
     background: #ffffff;
     box-shadow: 0 2px 10px rgba(31, 90, 166, 0.08);
   }
+
   .logo {
     display: inline-flex;
     align-items: center;
@@ -52,7 +54,6 @@ import menu from "../data/menu.json";
     gap: 3rem;
   }
 
-  /* Cada icono es la referencia para colocar su texto */
   .icono {
     position: relative;
     display: flex;
@@ -67,7 +68,6 @@ import menu from "../data/menu.json";
     object-fit: contain;
   }
 
-  /* El texto: escondido por defecto, debajo del icono */
   .etiqueta {
     position: absolute;
     top: 100%;
@@ -81,7 +81,6 @@ import menu from "../data/menu.json";
     pointer-events: none;
   }
 
-  /* Al pasar el ratón (o con el teclado) aparece */
   .icono:hover .etiqueta,
   .icono:focus-visible .etiqueta {
     opacity: 1;
@@ -135,7 +134,6 @@ import menu from "../data/menu.json";
       font-size: 0.72rem;
     }
 
-    /* Los iconos pasan a una fila propia debajo */
     .iconos {
       order: 3;
       width: 100%;
@@ -150,7 +148,6 @@ import menu from "../data/menu.json";
       height: 28px;
     }
 
-    /* En el móvil no hay ratón, así que el texto se ve siempre */
     .etiqueta {
       position: static;
       opacity: 1;
