@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SignupCard from "../components/SignupCard.astro";
+---
+
+<Layout title="Crear cuenta · Futurjob">
+  <div class="page">
+    <Header />
+    <main class="main">
+      <SignupCard />
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+  }
+</style>
