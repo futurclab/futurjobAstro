@@ -1,0 +1,51 @@
+---
+const ofertas = [['Desarrollo web (prácticas)', 8], ['Administración (prácticas)', 3]];
+const candidatos = [['Alba Girón', 'Vedruna, Sevilla'], ['Álvaro Díaz Pérez', '2º DAW, Vedruna']];
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inicio empresa | Futurjob</title>
+  </head>
+  <body>
+  <header>Futur<span>job</span></header>
+  <main>
+    <section class="panel">
+      <h1>Hola, Hispalis Soft</h1>
+      <p class="intro">Gestiona tus ofertas y revisa las candidaturas.</p>
+      <button class="btn">Publicar oferta</button>
+    </section>
+    <div class="columnas">
+      <section class="panel">
+        <h2>Tus ofertas</h2>
+        <ul>{ofertas.map(([titulo, n]) => <li>{titulo}<strong>{n} candidaturas</strong></li>)}</ul>
+      </section>
+      <section class="panel">
+        <h2>Últimos candidatos</h2>
+        <ul>{candidatos.map(([nombre, centro]) => <li><span>{nombre}<small>{centro}</small></span><button class="btn sec">Ver perfil</button></li>)}</ul>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 Futurjob</footer>
+  </body>
+</html>
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Montserrat,sans-serif; background:#F4F6FD; color:#131B3E; min-height:100vh; display:flex; flex-direction:column; }
+  header { background:#fff; padding:1rem 4%; font-weight:800; font-size:1.4rem; }
+  header span { color:#2F4DF4; }
+  footer { background:#131B3E; color:#fff; padding:1.5rem 4%; font-size:.75rem; }
+  main { flex:1; width:min(1100px,100% - 2rem); margin:2.5rem auto; display:grid; gap:2rem; align-content:start; }
+  .panel { background:#fff; border-radius:14px; padding:1.75rem; }
+  .btn { font:600 .8rem Montserrat,sans-serif; display:inline-block; padding:.7rem 1.8rem; border-radius:99px; border:1px solid #2F4DF4; background:#2F4DF4; color:#fff; text-decoration:none; cursor:pointer; }
+  .btn.sec { background:#fff; color:#2F4DF4; }
+  .intro { margin:.5rem 0 1.2rem; color:#626A88; }
+  .columnas { display:flex; flex-wrap:wrap; gap:2rem; align-items:start; }
+  .columnas > section { flex:1 1 320px; }
+  h2 { font-size:1rem; margin-bottom:1rem; }
+  li { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.8rem 0; border-bottom:1px solid #EBEEFE; font-size:.85rem; }
+  small { display:block; color:#626A88; }
+  strong { color:#2F4DF4; }
+</style>

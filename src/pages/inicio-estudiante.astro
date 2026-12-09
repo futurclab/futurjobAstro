@@ -1,0 +1,51 @@
+---
+const recomendadas = [['Auditor Junior', 'Híbrido, septiembre 2027'], ['Desarrollo web', 'Presencial, marzo 2027']];
+const candidaturas = [['Auditor Junior', 'Enviada'], ['Auditor Junior', 'En revisión']];
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inicio estudiante | Futurjob</title>
+  </head>
+  <body>
+  <header>Futur<span>job</span></header>
+  <main>
+    <section class="panel">
+      <h1>Hola, Alba</h1>
+      <p class="intro">Encuentra tus prácticas y sigue tus candidaturas.</p>
+      <a class="btn" href="#">Buscar prácticas</a> <a class="btn sec" href="#">Ver mi perfil</a>
+    </section>
+    <div class="columnas">
+      <section class="panel">
+        <h2>Recomendadas para ti</h2>
+        <ul>{recomendadas.map(([puesto, detalle]) => <li>{puesto}<small>{detalle}</small></li>)}</ul>
+      </section>
+      <section class="panel">
+        <h2>Mis candidaturas</h2>
+        <ul>{candidaturas.map(([puesto, estado]) => <li>{puesto}<strong>{estado}</strong></li>)}</ul>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 Futurjob</footer>
+  </body>
+</html>
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Montserrat,sans-serif; background:#F4F6FD; color:#131B3E; min-height:100vh; display:flex; flex-direction:column; }
+  header { background:#fff; padding:1rem 4%; font-weight:800; font-size:1.4rem; }
+  header span { color:#2F4DF4; }
+  footer { background:#131B3E; color:#fff; padding:1.5rem 4%; font-size:.75rem; }
+  main { flex:1; width:min(1100px,100% - 2rem); margin:2.5rem auto; display:grid; gap:2rem; align-content:start; }
+  .panel { background:#fff; border-radius:14px; padding:1.75rem; }
+  .btn { font:600 .8rem Montserrat,sans-serif; display:inline-block; padding:.7rem 1.8rem; border-radius:99px; border:1px solid #2F4DF4; background:#2F4DF4; color:#fff; text-decoration:none; cursor:pointer; }
+  .btn.sec { background:#fff; color:#2F4DF4; }
+  .intro { margin:.5rem 0 1.2rem; color:#626A88; }
+  .columnas { display:flex; flex-wrap:wrap; gap:2rem; align-items:start; }
+  .columnas > section { flex:1 1 320px; }
+  h2 { font-size:1rem; margin-bottom:1rem; }
+  li { list-style:none; display:flex; justify-content:space-between; padding:.8rem 0; border-bottom:1px solid #EBEEFE; font-size:.85rem; }
+  strong { color:#2F4DF4; }
+  small { color:#626A88; }
+</style>
