@@ -321,6 +321,43 @@
       btn.setAttribute("aria-pressed", String(show));
     });
   });
+
+  // ---- Crear cuenta ----
+  ["estudiante", "empresa"].forEach((tipo) => {
+    const form = document.getElementById("form-" + tipo) as HTMLFormElement;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const datos = new FormData(form);
+      const email = String(datos.get("email")).trim().toLowerCase();
+      const password = String(datos.get("password"));
+      const nombre = String(datos.get(tipo === "empresa" ? "empresa" : "nombre"));
+      const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+      const pruebas = ["alumno@futurjob.com", "empresa@futurjob.com"];
+
+      if (pruebas.includes(email) || usuarios.some((u: { email: string }) => u.email === email)) {
+        alert("Ya existe una cuenta con ese correo.");
+        return;
+      }
+
+      // Con Spring esto será un POST a /api/auth/registro
+      usuarios.push({ email, password, tipo, nombre });
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+      // Borra la sesión anterior y guarda la nueva
+      [localStorage, sessionStorage].forEach((a) => {
+        a.removeItem("sesion");
+        a.removeItem("tipo");
+        a.removeItem("nombre");
+      });
+      sessionStorage.setItem("sesion", email);
+      sessionStorage.setItem("tipo", tipo);
+      sessionStorage.setItem("nombre", nombre);
+      window.location.href = "/inicio-" + tipo;
+    });
+  });
 </script>
 
 <style>

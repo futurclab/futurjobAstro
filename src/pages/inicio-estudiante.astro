@@ -1,0 +1,249 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeaderSesion from "../components/HeaderSesion.astro";
+import Footer from "../components/Footer.astro";
+
+const recomendadas = [['Auditor Junior', 'Híbrido, septiembre 2027'], ['Desarrollo web', 'Presencial, marzo 2027']];
+const candidaturas = [['Auditor Junior', 'Enviada'], ['Auditor Junior', 'En revisión']];
+---
+
+<Layout title="Inicio estudiante · Futurjob">
+  <script is:inline>
+    if ((sessionStorage.getItem("tipo") || localStorage.getItem("tipo")) !== "estudiante") {
+      window.location.replace("/login");
+    }
+  </script>
+
+  <HeaderSesion />
+
+  <main>
+    <div class="perfil">
+      <section class="card head" aria-label="Datos del alumno">
+        <div class="avatar" id="iniciales" aria-hidden="true"></div>
+        <div class="head-info">
+          <h1 id="nombre"></h1>
+          <p id="estudios"></p>
+        </div>
+        <button type="button" class="btn" id="editar">Editar perfil</button>
+      </section>
+
+      <div class="col">
+        <section class="card">
+          <h2>Presentación</h2>
+          <p class="text" id="presentacion"></p>
+        </section>
+
+        <section class="card">
+          <h2>Competencias técnicas</h2>
+          <ul class="chips" id="competencias"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Currículum</h2>
+          <div class="cv" id="cv-caja">Aún no has subido tu currículum</div>
+          <iframe id="cv-vista" class="cv" title="Mi currículum" hidden></iframe>
+          <p class="text" id="cv-nombre"></p>
+          <label class="btn subir">
+            Subir currículum (PDF)
+            <input type="file" id="cv" accept=".pdf" hidden />
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Recomendadas para ti</h2>
+          <ul class="lista">{recomendadas.map(([puesto, detalle]) => <li>{puesto}<small>{detalle}</small></li>)}</ul>
+        </section>
+
+        <section class="card">
+          <h2>Mis candidaturas</h2>
+          <ul class="lista">{candidaturas.map(([puesto, estado]) => <li>{puesto}<strong>{estado}</strong></li>)}</ul>
+        </section>
+      </div>
+
+      <aside class="card">
+        <h2>Disponibilidad FCT</h2>
+        <dl class="rows">
+          <div class="row"><dt>Horario</dt><dd id="horario"></dd></div>
+          <div class="row"><dt>Modalidad</dt><dd id="modalidad"></dd></div>
+          <div class="row"><dt>Horas</dt><dd id="horas"></dd></div>
+          <div class="row"><dt>Inicio</dt><dd id="inicio"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="ventana">
+    <form method="dialog" id="form">
+      <h3>Editar perfil</h3>
+      <label>Nombre <input type="text" name="nombre" required /></label>
+      <label>Estudios <input type="text" name="estudios" required /></label>
+      <label>Horario
+        <select name="horario">
+          <option>Mañana</option>
+          <option>Tarde</option>
+          <option>Mañana o tarde</option>
+        </select>
+      </label>
+      <label>Modalidad
+        <select name="modalidad">
+          <option>Presencial</option>
+          <option>Híbrido</option>
+          <option>Remoto</option>
+          <option>Presencial o híbrido</option>
+        </select>
+      </label>
+      <label>Horas <input type="number" name="horas" min="1" max="2000" required /></label>
+      <label>Inicio <input type="date" name="inicio" required /></label>
+      <label>Presentación <textarea name="presentacion" rows="4"></textarea></label>
+      <label>Competencias (separadas por comas) <textarea name="competencias" rows="2"></textarea></label>
+      <div class="botones">
+        <button class="btn" type="submit">Guardar cambios</button>
+        <button class="btn gris" type="button" id="cancelar">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <Footer />
+
+  <script is:inline>
+    const leer = (k) => sessionStorage.getItem(k) || localStorage.getItem(k);
+    const $ = (id) => document.getElementById(id);
+    const clave = "perfil-estudiante";
+
+    const base = {
+      nombre: leer("nombre") || "",
+      estudios: leer("estudios") || "Añade tus estudios",
+      presentacion: "Cuéntanos quién eres y qué prácticas buscas.",
+      competencias: "",
+      horario: "Mañana",
+      modalidad: "Presencial",
+      horas: "380",
+      inicio: "2027-03-01",
+    };
+    const datos = { ...base, ...JSON.parse(localStorage.getItem(clave) || "{}") };
+
+    $("iniciales").textContent = datos.nombre.trim().split(" ").slice(0, 2).map((p) => p.charAt(0)).join("").toUpperCase();
+    $("nombre").textContent = datos.nombre;
+    $("estudios").textContent = datos.estudios;
+    $("presentacion").textContent = datos.presentacion;
+    $("horario").textContent = datos.horario;
+    $("modalidad").textContent = datos.modalidad;
+    $("horas").textContent = datos.horas + " h";
+    $("inicio").textContent = new Date(datos.inicio).toLocaleDateString("es-ES", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    datos.competencias.split(",").forEach((texto) => {
+      if (texto.trim() === "") return;
+      const li = document.createElement("li");
+      li.textContent = texto.trim();
+      $("competencias").appendChild(li);
+    });
+
+    const ventana = $("ventana");
+    const form = $("form");
+
+    $("editar").addEventListener("click", () => {
+      Object.keys(datos).forEach((k) => {
+        if (form.elements[k]) form.elements[k].value = datos[k];
+      });
+      ventana.showModal();
+    });
+
+    $("cancelar").addEventListener("click", () => ventana.close());
+
+    form.addEventListener("submit", () => {
+      localStorage.setItem(clave, JSON.stringify(Object.fromEntries(new FormData(form))));
+      location.reload();
+    });
+
+    async function mostrarCv(nombre, contenido) {
+      const archivo = await (await fetch(contenido)).blob();
+      $("cv-vista").src = URL.createObjectURL(archivo);
+      $("cv-vista").hidden = false;
+      $("cv-caja").hidden = true;
+      $("cv-nombre").textContent = nombre;
+    }
+
+    $("cv").addEventListener("change", () => {
+      const archivo = $("cv").files[0];
+      if (!archivo) return;
+      if (archivo.type !== "application/pdf" || archivo.size > 2 * 1024 * 1024) {
+        $("cv-nombre").textContent = "Tiene que ser un PDF de menos de 2 MB.";
+        return;
+      }
+      const lector = new FileReader();
+      lector.onload = () => {
+        try {
+          localStorage.setItem("cv", JSON.stringify({ nombre: archivo.name, contenido: lector.result }));
+          mostrarCv(archivo.name, lector.result);
+        } catch {
+          $("cv-nombre").textContent = "No se ha podido guardar el currículum.";
+        }
+      };
+      lector.readAsDataURL(archivo);
+    });
+
+    const cvGuardado = localStorage.getItem("cv");
+    if (cvGuardado) {
+      const { nombre, contenido } = JSON.parse(cvGuardado);
+      mostrarCv(nombre, contenido);
+    }
+  </script>
+</Layout>
+
+<style>
+  main { background:#ececec; padding:2.5rem max(1rem, 50% - 550px); color:#131B3E; }
+  .perfil { display:grid; grid-template-columns:minmax(0, 1fr) 320px; gap:20px; align-items:start; }
+  .col { display:flex; flex-direction:column; gap:20px; }
+
+  .card { background:#fff; border:1px solid #EBEEFE; border-radius:12px; padding:20px 24px; }
+  h2 { margin:0 0 12px; font-size:15px; font-weight:700; }
+  p { margin:0; }
+
+  .head { grid-column:1 / -1; display:flex; align-items:center; gap:20px; }
+  .avatar { flex-shrink:0; width:64px; height:64px; border-radius:50%; background:#2a3b93; color:#fff; display:grid; place-items:center; font-size:20px; font-weight:600; }
+  .head-info { flex:1; min-width:0; }
+  .head-info h1 { margin:0; font-size:24px; font-weight:800; line-height:1.2; }
+  .head-info p { margin-top:4px; font-size:12px; color:#626A88; }
+
+  .btn { padding:10px 20px; border:0; border-radius:8px; background:#2a3b93; color:#fff; font:600 12px Montserrat,sans-serif; cursor:pointer; }
+  .btn:hover { background:#1f2d73; }
+  .gris { background:#e4e7f0; color:#2a3b93; }
+
+  .text { font-size:13px; line-height:1.6; }
+
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .chips :global(li) { padding:4px 10px; border-radius:6px; background:#e4ebfa; color:#2a3b93; font-size:11px; font-weight:600; }
+
+  .cv { display:grid; place-items:center; min-height:420px; border:1px solid #EBEEFE; border-radius:8px; background:#f6f9fe; font-size:13px; color:#626A88; }
+  .cv[hidden] { display:none; }
+  iframe.cv { width:100%; height:420px; }
+  .subir { display:inline-block; margin-top:12px; text-align:center; }
+
+  .lista { margin:0; padding:0; }
+  .lista li { list-style:none; display:flex; justify-content:space-between; padding:.8rem 0; border-bottom:1px solid #EBEEFE; font-size:.85rem; }
+  .lista strong { color:#2a3b93; }
+  .lista small { color:#626A88; }
+
+  .rows { margin:0; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid #EBEEFE; font-size:12px; }
+  .row:last-child { border-bottom:0; padding-bottom:0; }
+  dt { color:#626A88; }
+  dd { margin:0; font-weight:700; text-align:right; }
+
+  dialog { width:min(460px, 92vw); padding:24px; border:0; border-radius:12px; }
+  dialog::backdrop { background:rgba(0,0,0,.5); }
+  h3 { margin:0 0 14px; font-size:18px; }
+  dialog label { display:block; margin-bottom:10px; font-size:12px; font-weight:600; }
+  dialog input, dialog select, dialog textarea { display:block; width:100%; margin-top:4px; padding:8px; border:1px solid #ccd3e6; border-radius:8px; font:inherit; }
+  .botones { display:flex; gap:8px; margin-top:14px; }
+  .botones .btn { flex:1; }
+
+  @media (max-width:800px) {
+    .perfil { grid-template-columns:1fr; }
+    .head { flex-wrap:wrap; }
+    .head .btn { width:100%; }
+  }
+</style>

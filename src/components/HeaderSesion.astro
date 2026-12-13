@@ -24,8 +24,29 @@ import menu from "../data/menu.json";
     ))}
   </nav>
 
-  <a class="perfil" href="/perfil">Mi perfil</a>
+  <a class="perfil" id="mi-perfil" href="/perfil-estudiante">Mi perfil</a>
 </header>
+
+<script is:inline>
+  // Las empresas tienen su propio perfil
+  if ((sessionStorage.getItem("tipo") || localStorage.getItem("tipo")) === "empresa") {
+    document.getElementById("mi-perfil").href = "/perfil-empresa";
+  }
+
+  // En las pantallas de inicio el botón sirve para cerrar sesión
+  if (window.location.pathname.startsWith("/inicio-")) {
+    const boton = document.getElementById("mi-perfil");
+    boton.textContent = "Cerrar sesión";
+    boton.href = "/login";
+    boton.addEventListener("click", () => {
+      [localStorage, sessionStorage].forEach((a) => {
+        a.removeItem("sesion");
+        a.removeItem("tipo");
+        a.removeItem("nombre");
+      });
+    });
+  }
+</script>
 
 <style>
   header {

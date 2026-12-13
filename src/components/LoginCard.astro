@@ -10,7 +10,7 @@
       Accede para buscar plazas, gestionar candidaturas o publicar ofertas.
     </p>
 
-    <form method="post" action="/login" novalidate>
+    <form id="login-form" method="post" novalidate>
       <label class="field">
         <span class="field-label">Correo electrónico</span>
         <input
@@ -52,6 +52,8 @@
           ¿Has olvidado la contraseña?
         </a>
       </div>
+
+      <p id="login-error" class="error" role="alert"></p>
 
       <button type="submit" class="btn btn-primary">
         Iniciar sesión
@@ -106,6 +108,72 @@
     toggle.textContent = show ? "Ocultar" : "Mostrar";
     toggle.setAttribute("aria-pressed", String(show));
   });
+
+  // ---- Login ----
+  const form = document.getElementById("login-form") as HTMLFormElement;
+  const error = document.getElementById("login-error") as HTMLElement;
+
+  // De momento comprueba los usuarios aquí. Con Spring solo hay que cambiar esta función.
+  async function comprobarUsuario(email: string, password: string) {
+    const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+
+    // Cuentas de prueba
+    usuarios.push({ email: "alumno@futurjob.com", password: "123456", tipo: "estudiante", nombre: "Alba" });
+    usuarios.push({ email: "empresa@futurjob.com", password: "123456", tipo: "empresa", nombre: "Hispalis Soft" });
+
+    // Devuelve el usuario si existe (si no, undefined)
+    return usuarios.find(
+      (u: { email: string; password: string }) =>
+        u.email === email && u.password === password,
+    );
+
+    /* CON SPRING (borrar lo de arriba y descomentar):
+    const respuesta = await fetch("http://localhost:8080/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    return respuesta.ok ? await respuesta.json() : undefined; // { tipo, nombre }
+    */
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.textContent = "";
+
+    const datos = new FormData(form);
+    const email = String(datos.get("email")).trim().toLowerCase();
+    const password = String(datos.get("password"));
+
+    if (email === "" || password === "") {
+      error.textContent = "Rellena el correo y la contraseña.";
+      return;
+    }
+
+    try {
+      const usuario = await comprobarUsuario(email, password);
+
+      if (!usuario) {
+        error.textContent = "Correo o contraseña incorrectos.";
+        return;
+      }
+
+      // Si marca "mantener sesión" se guarda aunque cierre el navegador
+      const almacen = datos.get("remember") ? localStorage : sessionStorage;
+      // Borra la sesión anterior y guarda la nueva
+      [localStorage, sessionStorage].forEach((a) => {
+        a.removeItem("sesion");
+        a.removeItem("tipo");
+        a.removeItem("nombre");
+      });
+      almacen.setItem("sesion", email);
+      almacen.setItem("tipo", usuario.tipo);
+      almacen.setItem("nombre", usuario.nombre);
+      window.location.href = "/inicio-" + usuario.tipo;
+    } catch {
+      error.textContent = "No se puede conectar con el servidor.";
+    }
+  });
 </script>
 
 <style>
@@ -147,6 +215,15 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .error {
+    margin: -12px 0;
+    font-size: 11px;
+    color: #c0392b;
+  }
+  .error:empty {
+    display: none;
   }
 
   .field {
