@@ -1,0 +1,15 @@
+---
+import Directorio from "../components/Directorio.astro";
+import personas from "../data/personas.json";
+---
+
+<Directorio
+  items={personas}
+  etiqueta="Personas"
+  titulo="Conecta con gente de tu sector"
+  subtitulo="Busca por nombre, sector o ciudad"
+  campo="Nombre o puesto"
+  nombreExtra="Estado"
+  opciones={["Profesional", "Estudiante"]}
+  redondo
+/>

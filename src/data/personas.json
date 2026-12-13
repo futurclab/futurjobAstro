@@ -1,0 +1,102 @@
+[
+  {
+    "titulo": "Lucía Romero",
+    "linea": "Auditora junior · Deloitte",
+    "sector": "Auditoría",
+    "ciudad": "Sevilla",
+    "extra": "Profesional",
+    "logo": "LR",
+    "color": "#263e99",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Carlos Medina",
+    "linea": "Desarrollador front-end · Ayesa",
+    "sector": "Tecnología",
+    "ciudad": "Sevilla",
+    "extra": "Profesional",
+    "logo": "CM",
+    "color": "#263e99",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Marta Gil",
+    "linea": "Estudiante de DAW · Vedruna",
+    "sector": "Tecnología",
+    "ciudad": "Sevilla",
+    "extra": "Estudiante",
+    "logo": "MG",
+    "color": "#8b3ff5",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Javier Ortega",
+    "linea": "Ingeniero de calidad · Airbus",
+    "sector": "Industria",
+    "ciudad": "Cádiz",
+    "extra": "Profesional",
+    "logo": "JO",
+    "color": "#263e99",
+    "fecha": "Cádiz"
+  },
+  {
+    "titulo": "Nerea Santos",
+    "linea": "Estudiante de Mecatrónica · IES Heliópolis",
+    "sector": "Industria",
+    "ciudad": "Sevilla",
+    "extra": "Estudiante",
+    "logo": "NS",
+    "color": "#8b3ff5",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Pablo Navarro",
+    "linea": "Responsable de tienda · Decathlon",
+    "sector": "Comercio",
+    "ciudad": "Málaga",
+    "extra": "Profesional",
+    "logo": "PN",
+    "color": "#263e99",
+    "fecha": "Málaga"
+  },
+  {
+    "titulo": "Elena Castro",
+    "linea": "Estudiante de Comercio · IES Polígono Sur",
+    "sector": "Comercio",
+    "ciudad": "Sevilla",
+    "extra": "Estudiante",
+    "logo": "EC",
+    "color": "#8b3ff5",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Antonio Vega",
+    "linea": "Profesor de informática · Vedruna",
+    "sector": "Educación",
+    "ciudad": "Sevilla",
+    "extra": "Profesional",
+    "logo": "AV",
+    "color": "#263e99",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Sara Molina",
+    "linea": "Estudiante de Integración Social · Vedruna",
+    "sector": "Educación",
+    "ciudad": "Sevilla",
+    "extra": "Estudiante",
+    "logo": "SM",
+    "color": "#8b3ff5",
+    "fecha": "Sevilla"
+  },
+  {
+    "titulo": "Diego Fuentes",
+    "linea": "Consultor · KPMG",
+    "sector": "Auditoría",
+    "ciudad": "Madrid",
+    "extra": "Profesional",
+    "logo": "DF",
+    "color": "#263e99",
+    "fecha": "Madrid"
+  }
+]

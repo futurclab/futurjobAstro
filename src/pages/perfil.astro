@@ -1,0 +1,411 @@
+---
+import AppLayout from "../layouts/AppLayout.astro";
+
+const alumno = {
+  nombre: "Álvaro Díaz Pérez",
+  iniciales: "AD",
+  estudios: "2º DAW · Vedruna · Sevilla",
+  presentacion:
+    "Estudiante de Desarrollo de Aplicaciones Web con interés en el desarrollo front-end con React y APIs REST con Spring Boot. Busco una plaza de FCT donde aprender trabajando en equipo.",
+  competencias: [
+    "HTML y CSS",
+    "JavaScript",
+    "React",
+    "Java",
+    "Spring Boot",
+    "MySQL",
+    "Git",
+    "Docker",
+    "Figma",
+    "Scrum",
+  ],
+  cv: "cv-alvaro-diaz.pdf",
+  disponibilidad: [
+    { etiqueta: "Horario", valor: "Mañana" },
+    { etiqueta: "Modalidad", valor: "Presencial o híbrido" },
+    { etiqueta: "Horas", valor: "380 h" },
+    { etiqueta: "Inicio", valor: "Marzo 2027" },
+  ],
+};
+---
+
+<AppLayout title="Mi perfil · Futurjob">
+  <div class="perfil">
+    <section class="card head" aria-label="Datos del alumno">
+      <div class="avatar" id="iniciales" aria-hidden="true">
+        {alumno.iniciales}
+      </div>
+      <div class="head-info">
+        <h1 id="nombre">{alumno.nombre}</h1>
+        <p id="estudios">{alumno.estudios}</p>
+      </div>
+      <button type="button" class="btn" id="editar">
+        Editar perfil
+      </button>
+    </section>
+
+    <div class="col">
+      <section class="card">
+        <h2>Presentación</h2>
+        <p class="text" id="presentacion">{alumno.presentacion}</p>
+      </section>
+
+      <section class="card">
+        <h2>Competencias técnicas</h2>
+        <ul class="chips" id="competencias">
+          {alumno.competencias.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Currículum</h2>
+        <div class="cv" id="cv-caja">{alumno.cv}</div>
+        <iframe id="cv-vista" class="cv" title="Mi currículum" hidden></iframe>
+        <p class="text" id="cv-nombre"></p>
+        <label class="btn subir">
+          Subir currículum (PDF)
+          <input type="file" id="cv" accept=".pdf" hidden />
+        </label>
+      </section>
+    </div>
+
+    <aside class="card">
+      <h2>Disponibilidad FCT</h2>
+      <dl class="rows">
+        {alumno.disponibilidad.map((d) => (
+          <div class="row">
+            <dt>{d.etiqueta}</dt>
+            <dd id={d.etiqueta.toLowerCase()}>{d.valor}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  </div>
+
+  <dialog id="ventana">
+    <form method="dialog" id="form-perfil">
+      <h2>Editar perfil</h2>
+      <label>Nombre <input type="text" name="nombre" required /></label>
+      <label>Estudios <input type="text" name="estudios" required /></label>
+      <label>Horario
+        <select name="horario">
+          <option>Mañana</option>
+          <option>Tarde</option>
+          <option>Mañana o tarde</option>
+        </select>
+      </label>
+      <label>Modalidad
+        <select name="modalidad">
+          <option>Presencial</option>
+          <option>Híbrido</option>
+          <option>Remoto</option>
+          <option>Presencial o híbrido</option>
+        </select>
+      </label>
+      <label>Horas <input type="number" name="horas" min="1" max="2000" required /></label>
+      <label>Inicio <input type="date" name="inicio" required /></label>
+      <label>Presentación <textarea name="presentacion" rows="4"></textarea></label>
+      <label>Competencias (separadas por comas) <textarea name="competencias" rows="2"></textarea></label>
+      <button class="btn" type="submit">Guardar cambios</button>
+      <button class="btn" type="button" id="cancelar">Cancelar</button>
+    </form>
+  </dialog>
+</AppLayout>
+
+<script>
+  // De momento todo se guarda en el navegador (luego irá a la base de datos)
+  const campos = ["nombre", "estudios", "presentacion", "horario", "modalidad", "horas", "inicio"];
+  const ventana = document.getElementById("ventana") as HTMLDialogElement;
+  const form = document.getElementById("form-perfil") as HTMLFormElement;
+  const elemento = (id: string) => document.getElementById(id)!;
+  const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const lista = elemento("competencias");
+
+  // ---- Editar perfil ----
+  function pintar(datos: Record<string, string>) {
+    campos.forEach((c) => (elemento(c).textContent = datos[c]));
+    elemento("horas").textContent = parseInt(datos.horas) + " h";
+
+    // La fecha llega como 2027-03-01 y se muestra escrita
+    if (datos.inicio.includes("-")) {
+      elemento("inicio").dataset.fecha = datos.inicio;
+      elemento("inicio").textContent = new Date(datos.inicio).toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    // Iniciales: primera letra de las dos primeras palabras
+    elemento("iniciales").textContent = datos.nombre
+      .trim().split(" ").slice(0, 2).map((p) => p.charAt(0)).join("").toUpperCase();
+
+    lista.innerHTML = "";
+    datos.competencias.split(",").forEach((texto) => {
+      if (texto.trim() === "") return;
+      const li = document.createElement("li");
+      li.textContent = texto.trim();
+      lista.appendChild(li);
+    });
+  }
+
+  const perfil = localStorage.getItem("perfil");
+  if (perfil) pintar(JSON.parse(perfil));
+
+  elemento("editar").addEventListener("click", () => {
+    campos.forEach((c) => (campo(c).value = elemento(c).textContent!.trim()));
+    campo("competencias").value = Array.from(lista.children)
+      .map((li) => li.textContent!.trim()).join(", ");
+    // El número y la fecha necesitan su propio formato
+    campo("horas").value = String(parseInt(elemento("horas").textContent!));
+    campo("inicio").value = elemento("inicio").dataset.fecha || "2027-03-01";
+    ventana.showModal();
+  });
+
+  form.addEventListener("submit", () => {
+    const datos = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    localStorage.setItem("perfil", JSON.stringify(datos));
+    pintar(datos);
+  });
+
+  elemento("cancelar").addEventListener("click", () => ventana.close());
+
+  // ---- Currículum ----
+  const cv = elemento("cv") as HTMLInputElement;
+
+  async function mostrarCv(nombre: string, contenido: string) {
+    const archivo = await (await fetch(contenido)).blob();
+    const vista = elemento("cv-vista") as HTMLIFrameElement;
+    vista.src = URL.createObjectURL(archivo);
+    vista.hidden = false;
+    elemento("cv-caja").hidden = true;
+    elemento("cv-nombre").textContent = nombre;
+  }
+
+  cv.addEventListener("change", () => {
+    const archivo = cv.files?.[0];
+    if (!archivo) return;
+
+    // El navegador deja guardar poco, por eso se limita el tamaño
+    if (archivo.type !== "application/pdf" || archivo.size > 2 * 1024 * 1024) {
+      elemento("cv-nombre").textContent = "Tiene que ser un PDF de menos de 2 MB.";
+      return;
+    }
+
+    const lector = new FileReader();
+    lector.onload = () => {
+      const contenido = lector.result as string;
+      mostrarCv(archivo.name, contenido);
+      try {
+        localStorage.setItem("cv", JSON.stringify({ nombre: archivo.name, contenido }));
+      } catch {
+        alert("No se ha podido guardar el currículum.");
+      }
+    };
+    lector.readAsDataURL(archivo);
+  });
+
+  const cvGuardado = localStorage.getItem("cv");
+  if (cvGuardado) {
+    const { nombre, contenido } = JSON.parse(cvGuardado);
+    mostrarCv(nombre, contenido);
+  }
+</script>
+
+<style>
+  .perfil {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+  .avatar {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .head-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .head-info h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .head-info p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--blue);
+    color: var(--white);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn:hover {
+    background: var(--blue-dark);
+  }
+
+  /* Presentación */
+  .text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* Competencias */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips :global(li) {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #e4ebfa;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .cv {
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f6f9fe;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cv[hidden] {
+    display: none;
+  }
+  iframe.cv {
+    width: 100%;
+    height: 420px;
+  }
+  .subir {
+    display: inline-block;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* Ventana de editar */
+  dialog {
+    width: min(460px, 92vw);
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  dialog label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  dialog input,
+  dialog select,
+  dialog textarea {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  /* Disponibilidad */
+  .rows {
+    margin: 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  @media (max-width: 800px) {
+    .perfil {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      flex-wrap: wrap;
+    }
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

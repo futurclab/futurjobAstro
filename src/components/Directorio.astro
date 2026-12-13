@@ -1,0 +1,187 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeaderSesion from "./HeaderSesion.astro";
+import Footer from "./Footer.astro";
+
+const { items, etiqueta, titulo, subtitulo, campo, nombreExtra, opciones, redondo = false } = Astro.props;
+
+const sectores = ["Auditoría", "Tecnología", "Industria", "Comercio", "Educación"];
+const ciudades = ["Sevilla", "Cádiz", "Málaga", "Madrid"];
+---
+
+<Layout title={`${etiqueta} · Futurjob`}>
+  <HeaderSesion />
+
+  <main>
+    <section class="banda">
+      <p class="etiqueta">{etiqueta}</p>
+      <h1>{titulo}</h1>
+      <p>{subtitulo}</p>
+
+      <form id="buscador">
+        <label>{campo} <input type="text" name="texto" placeholder="Ej. auditoría, desarrollador" /></label>
+        <label>Ciudad
+          <select name="ciudad">
+            <option value="">Todas</option>
+            {ciudades.map((c) => <option>{c}</option>)}
+          </select>
+        </label>
+        <label>{nombreExtra}
+          <select name="extra">
+            <option value="">Cualquiera</option>
+            {opciones.map((o: string) => <option>{o}</option>)}
+          </select>
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <div class="sectores">
+      <button type="button" class="sector activo" data-sector="">Todos los sectores</button>
+      {sectores.map((s) => <button type="button" class="sector" data-sector={s}>{s}</button>)}
+    </div>
+
+    <ul class="tarjetas">
+      {items.map((i: any) => (
+        <li data-texto={`${i.titulo} ${i.linea} ${i.sector}`} data-sector={i.sector} data-ciudad={i.ciudad} data-extra={i.extra}>
+          <div class:list={["logo", { redondo }]} style={`background: ${i.color}`}>{i.logo}</div>
+          <div>
+            <h2>{i.titulo}</h2>
+            <p>{i.linea}</p>
+            <span class="chip">{redondo ? i.fecha : i.extra}</span>
+            <span class="chip">{redondo ? i.extra : i.fecha}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p id="vacio" hidden>No hay resultados con esa búsqueda.</p>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById("buscador") as HTMLFormElement;
+  const botones = document.querySelectorAll<HTMLButtonElement>(".sector");
+  const tarjetas = document.querySelectorAll<HTMLLIElement>(".tarjetas li");
+  let sector = "";
+
+  // Quita mayúsculas y tildes para que "auditoria" encuentre "Auditoría"
+  const limpiar = (t: string) =>
+    t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").trim();
+
+  function filtrar() {
+    const datos = new FormData(form);
+    const texto = limpiar(String(datos.get("texto")));
+    const ciudad = String(datos.get("ciudad"));
+    const extra = String(datos.get("extra"));
+    let visibles = 0;
+
+    tarjetas.forEach((t) => {
+      const vale =
+        limpiar(t.dataset.texto!).includes(texto) &&
+        (sector === "" || t.dataset.sector === sector) &&
+        (ciudad === "" || t.dataset.ciudad === ciudad) &&
+        (extra === "" || t.dataset.extra === extra);
+      t.hidden = !vale;
+      if (vale) visibles++;
+    });
+    document.getElementById("vacio")!.hidden = visibles > 0;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    filtrar();
+  });
+
+  botones.forEach((b) => {
+    b.addEventListener("click", () => {
+      sector = b.dataset.sector!;
+      botones.forEach((x) => x.classList.toggle("activo", x === b));
+      filtrar();
+    });
+  });
+</script>
+
+<style>
+  main { background: #ececec; padding-bottom: 3rem; }
+  .banda { background: #2a3b93; color: #fff; padding: 2rem 5% 2.5rem; }
+  .banda h1 { margin: 0.3rem 0; font-size: 1.5rem; }
+  .banda p { margin: 0; font-size: 0.75rem; }
+  .banda .etiqueta { font-weight: 700; text-transform: uppercase; }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+    padding: 0.7rem 1.5rem;
+    background: #fff;
+    border-radius: 40px;
+  }
+  label { display: flex; flex-direction: column; flex: 1; font-size: 0.7rem; font-weight: 700; color: #2a3b93; }
+  label:first-child { flex: 2; }
+  input, select { border: 0; background: #fff; font-family: inherit; font-size: 0.75rem; min-width: 0; }
+  form button {
+    padding: 0.6rem 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #8b3ff5;
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sectores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 2rem 5%; }
+  .sector {
+    padding: 0.5rem 1.6rem;
+    border: 1px solid #2a3b93;
+    border-radius: 999px;
+    background: #fff;
+    color: #2a3b93;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sector.activo { background: #2a3b93; color: #fff; }
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 1rem 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    list-style: none;
+  }
+  li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: #fff; border-radius: 22px; }
+  li[hidden] { display: none; }
+  .logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .logo.redondo { border-radius: 50%; font-size: 1rem; }
+  h2 { margin: 0; font-size: 0.85rem; }
+  li p { margin: 0.15rem 0 0.35rem; font-size: 0.7rem; color: #555; }
+  .chip {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: #d9e0ff;
+    color: #2a3f9d;
+    font-size: 0.6rem;
+    font-weight: 600;
+  }
+  #vacio { text-align: center; }
+</style>

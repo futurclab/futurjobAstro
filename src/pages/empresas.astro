@@ -1,0 +1,15 @@
+---
+import Directorio from "../components/Directorio.astro";
+import empresas from "../data/empresas.json";
+---
+
+<Directorio
+  items={empresas}
+  etiqueta="Empresas"
+  titulo="Encuentra dónde hacer tus prácticas"
+  subtitulo="Busca por empresa, sector o ciudad"
+  campo="Empresa o sector"
+  nombreExtra="Modalidad"
+  opciones={["Presencial", "Híbrido", "Remoto"]}
+  
+/>

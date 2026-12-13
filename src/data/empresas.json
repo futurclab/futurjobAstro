@@ -1,0 +1,102 @@
+[
+  {
+    "titulo": "Auditor Junior Sevilla Septiembre 2027",
+    "linea": "Deloitte Sevilla (Híbrido)",
+    "sector": "Auditoría",
+    "ciudad": "Sevilla",
+    "extra": "Híbrido",
+    "logo": "D.",
+    "color": "#000000",
+    "fecha": "Septiembre 2027"
+  },
+  {
+    "titulo": "Desarrollador Web Sevilla Marzo 2027",
+    "linea": "Ayesa Sevilla (Presencial)",
+    "sector": "Tecnología",
+    "ciudad": "Sevilla",
+    "extra": "Presencial",
+    "logo": "A.",
+    "color": "#1d4f8c",
+    "fecha": "Marzo 2027"
+  },
+  {
+    "titulo": "Técnico de Soporte Madrid Marzo 2027",
+    "linea": "Indra Madrid (Remoto)",
+    "sector": "Tecnología",
+    "ciudad": "Madrid",
+    "extra": "Remoto",
+    "logo": "I.",
+    "color": "#00695c",
+    "fecha": "Marzo 2027"
+  },
+  {
+    "titulo": "Operario de Calidad Cádiz Abril 2027",
+    "linea": "Airbus Cádiz (Presencial)",
+    "sector": "Industria",
+    "ciudad": "Cádiz",
+    "extra": "Presencial",
+    "logo": "A.",
+    "color": "#263e99",
+    "fecha": "Abril 2027"
+  },
+  {
+    "titulo": "Técnico de Mantenimiento Cádiz Septiembre 2027",
+    "linea": "Acerinox Cádiz (Presencial)",
+    "sector": "Industria",
+    "ciudad": "Cádiz",
+    "extra": "Presencial",
+    "logo": "A.",
+    "color": "#b45309",
+    "fecha": "Septiembre 2027"
+  },
+  {
+    "titulo": "Dependiente Málaga Marzo 2027",
+    "linea": "Decathlon Málaga (Presencial)",
+    "sector": "Comercio",
+    "ciudad": "Málaga",
+    "extra": "Presencial",
+    "logo": "D.",
+    "color": "#0077c8",
+    "fecha": "Marzo 2027"
+  },
+  {
+    "titulo": "Auxiliar de Logística Sevilla Junio 2027",
+    "linea": "Mercadona Sevilla (Presencial)",
+    "sector": "Comercio",
+    "ciudad": "Sevilla",
+    "extra": "Presencial",
+    "logo": "M.",
+    "color": "#15803d",
+    "fecha": "Junio 2027"
+  },
+  {
+    "titulo": "Monitor de Aula Sevilla Marzo 2027",
+    "linea": "Vedruna Sevilla (Presencial)",
+    "sector": "Educación",
+    "ciudad": "Sevilla",
+    "extra": "Presencial",
+    "logo": "V.",
+    "color": "#7c3aed",
+    "fecha": "Marzo 2027"
+  },
+  {
+    "titulo": "Creador de Cursos Online Madrid Septiembre 2027",
+    "linea": "Santillana Madrid (Híbrido)",
+    "sector": "Educación",
+    "ciudad": "Madrid",
+    "extra": "Híbrido",
+    "logo": "S.",
+    "color": "#be123c",
+    "fecha": "Septiembre 2027"
+  },
+  {
+    "titulo": "Auxiliar de Auditoría Málaga Abril 2027",
+    "linea": "KPMG Málaga (Híbrido)",
+    "sector": "Auditoría",
+    "ciudad": "Málaga",
+    "extra": "Híbrido",
+    "logo": "K.",
+    "color": "#00338d",
+    "fecha": "Abril 2027"
+  }
+]
